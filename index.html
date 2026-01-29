@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio Dev</title>
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="icon" type="image/png" href="./medias/images/favicon.png">
+
+
+
+    <script src="./script/scroll.js" defer></script>
+    <script src="./script/typing.js" defer></script>
+    <script src="./reaction_time/reaction.js" defer></script>
+    <script src="./physics/physics.js" defer></script>
+    <script src="./puzzle/puzzle.js" defer></script>
+    <script src="./script/barres.js" defer></script>
+
+</head>
+
+<body>
+
+    <nav>
+        <a href="#home">Accueil</a>
+        <a href="#skills">Compétences</a>
+        <a href="#projects">Projets</a>
+        <a href="#bonus">Bonus</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main class="scroll-container">
+
+        <section id="home" class="snap-section">
+            <div class="content reveal">
+                <h1>Salut, je suis Ilyan Haïfi</h1>
+                <h4>Etudiant en BUT MMI et Futur Développeur Web</h4>
+            </div>
+        </section>
+
+
+
+        <section id="skills" class="snap-section">
+            <div class="content reveal">
+                <h2>Compétences</h2>
+
+                <div class="skills-container reveal">
+                    <div class="skills-1">
+                        <h3>Développement</h3>
+                        <div class="skills-group">
+                            <h3>Front-end</h3>
+                            <div class="skill">
+                                <span>HTML</span>
+                                <div class="bar">
+                                    <div class="fill" data-percent="85"></div>
+                                </div>
+                            </div>
+                            <div class="skill">
+                                <span>CSS</span>
+                                <div class="bar">
+                                    <div class="fill" data-percent="80"></div>
+                                </div>
+                            </div>
+                            <div class="skill">
+                                <span>JavaScript</span>
+                                <div class="bar">
+                                    <div class="fill" data-percent="70"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skills-group">
+                            <h3>Back-end</h3>
+                            <div class="skill">
+                                <span>PHP</span>
+                                <div class="bar">
+                                    <div class="fill" data-percent="70"></div>
+                                </div>
+                            </div>
+                            <div class="skill">
+                                <span>MySQL</span>
+                                <div class="bar">
+                                    <div class="fill" data-percent="65"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="skills-2">
+                        <div class="skills-group">
+                            <h3>Compétences transversales</h3>
+                            <ul class="soft-skills">
+                                <li>Esprit d'équipe</li>
+                                <li>Capacité d'adaptation</li>
+                                <li>Notions de communication</li>
+                                <li>Notions de création numérique et d'UX/UI</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="reveal">Mon objectif est de me spécialiser en développement web, tout en conservant une
+                    vision globale du
+                    numérique grâce à la formation MMI.</h3>
+
+            </div>
+        </section>
+
+
+        <section id="projects" class="snap-section">
+            <div class="content reveal">
+                <h2>Mes Projets</h2>
+                <div class="cards reveal">
+                    <div class="card main"><a href="https://ilyanhaifi.github.io/spotify-hit-dataviz/">Dataviz sur les
+                            top titres Spotify</a></div>
+                    <div class="card main"><a href="./medias/images/HAIFI_Ilyan_DP.pdf">Réalisation d'un dossier de
+                            presse pour A$AP Rocky</a></div>
+                    <div class="card main"><a href="./php.html">Réalisation d'un site permettant de poster des photos en
+                            MVC</a></div>
+                    <div class="card main"><a href="./medias/images/Haifi_Ilyan.pdf">Réalisation d'une charte graphique
+                            pour une entreprise fictive de livraison</a></div>
+                    <div class="card main"><a href="https://ilyanhaifi.github.io/parallaxe-dune/">Réalisation d'un site
+                            pour le film Dune qui utilise l'API de youtube et la carte opensource Leaflet</a></div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="bonus" class="snap-section">
+            <div class="content container reveal">
+                <div>
+                    <h2>Bonus</h2>
+                    <h3>Quelques réalisations que j'ai pu faire en javascript</h3>
+                </div>
+                <div>
+                    <h2>Entrainez-vous à cliquer sur les cibles</h2>
+
+                    <p id="stats">Score : 0 | Temps : 30</p>
+                    <div id="game"></div>
+                    <button id="restart" hidden>Rejouer</button>
+
+                </div>
+                <div>
+                    <h2>Cliquez sur la balle pour la faire décoller</h2>
+                    <canvas id="canvas" width="600" height="400"></canvas>
+
+                </div>
+                <div>
+
+                    <div id="grid"></div>
+                    <h3>Cliquez sur une case pour changer son état et celui de ses voisines, pour gagner,
+                        éteignez toutes les lumières.</h3>
+                </div>
+
+
+            </div>
+            </div>
+        </section>
+
+
+        <section id="contact" class="snap-section">
+            <div class="content">
+                <h2>Contact</h2>
+
+                <div class="contact-grid reveal">
+
+                    <div class="contact-box email">
+                        <span class="label">Email</span>
+                        <a href="mailto:ilyan.haifi@gmail.com">ilyan.haifi@gmail.com</a>
+                    </div>
+
+                    <div class="contact-box phone">
+                        <span class="label">Téléphone</span>
+                        <a href="tel:+33613485941">06 13 48 59 41</a>
+                    </div>
+
+                    <div class="contact-box cv">
+                        <span class="label">CV</span>
+                        <a href="./medias/images/CV.pdf" class="cv-btn" download>
+                            Télécharger mon CV
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+    </main>
+
+</body>
+
+</html>

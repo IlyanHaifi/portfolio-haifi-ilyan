@@ -1,0 +1,24 @@
+body {
+  background: #0f0f0f;
+  color: white;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+#game {
+  width: 60vw;
+  height: 60vh;
+  margin: 3% auto;
+  background: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+
+.target {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: crimson;
+  position: absolute;
+  cursor: pointer;
+}

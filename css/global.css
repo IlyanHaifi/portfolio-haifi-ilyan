@@ -1,0 +1,480 @@
+/* Reset basique */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --- AJOUTS RESPONSIVE --- */
+
+/* Astuce moderne : Gestion de la taille du texte fluide
+   Le texte s'adapte tout seul entre une taille min et max */
+h1 {
+    /* clamp(min, val-idéale, max) */
+    font-size: clamp(2.5rem, 8vw, 6rem); 
+}
+
+/* Correction de la hauteur pour mobile (support moderne) */
+.snap-section {
+    height: 100dvh; /* S'adapte dynamiquement à la barre d'adresse */
+    min-height: 100dvh;
+}
+
+/* --- MEDIA QUERY pour Écrans < 768px (Tablettes et Mobiles) --- */
+@media (max-width: 768px) {
+
+    /* 1. Ajustement de la navigation */
+    nav {
+        top: auto;
+        bottom: 20px; /* On met le menu en bas sur mobile, plus accessible au pouce */
+        right: 0;
+        left: 0;
+        display: flex;
+        justify-content: center;
+        background: rgba(0,0,0,0.8); /* Fond sombre pour lisibilité */
+        padding: 15px;
+        backdrop-filter: blur(5px);
+    }
+    
+    nav a {
+        font-size: 0.8rem;
+        margin: 0 10px; /* Espacement réduit */
+    }
+
+    /* 2. Gestion des Cartes Projets */
+    .cards {
+        flex-direction: column; /* On empile les cartes */
+        width: 100%;
+        gap: 10px;
+        
+        /* Sécurité : si ça dépasse la hauteur de l'écran, on scroll DANS la section */
+        max-height: 60vh; 
+        overflow-y: auto; 
+    }
+
+    .card {
+        padding: 20px; /* Moins de padding */
+        width: 100%;
+    }
+
+    /* 3. Ajustement du contenu global */
+    .content {
+        padding: 15px;
+        width: 100%;
+    }
+
+    h2 {
+        font-size: 2rem; /* Titres de section plus petits */
+    }
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Police moderne recommandée */
+    background-color: #0f0f0f; /* Fond très sombre "Dark Modern" */
+    color: #f0f0f0;
+    overflow: hidden; /* Empêche le scroll du body, on scrollera le main */
+}
+
+/* Navigation fixe minimaliste */
+nav {
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    z-index: 100;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 1;
+}
+
+/* --- LE MOTEUR SCROLL SNAP --- */
+.scroll-container {
+    height: 100vh; /* Hauteur totale de l'écran */
+    overflow-y: scroll; /* Active le scroll vertical */
+    scroll-snap-type: y mandatory; /* Y = vertical, Mandatory = force l'arrêt sur une section */
+    scroll-behavior: smooth; /* Défilement fluide lors du clic sur les liens */
+}
+
+.snap-section {
+    height: 100vh; /* Chaque section fait la taille de l'écran */
+    width: 100%;
+    scroll-snap-align: start; /* L'arrêt se fait au début de la section */
+    
+    /* Centrage du contenu (Flexbox) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* --- STYLING MODERNE --- */
+
+/* Typographie */
+h1 {
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    background: linear-gradient(to right, #ffffff, #666666);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.content {
+    width: 100vw;
+    padding: 20px;
+    text-align: center;
+
+}
+
+
+
+
+
+
+
+.skills-group {
+    margin-top: 40px;
+    text-align: left;
+}
+
+.skills-group h3 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.skill {
+    margin-bottom: 15px;
+}
+
+.skill span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(to right, #ffffff, #999999);
+    border-radius: 10px;
+    transition: width 1.2s ease;
+}
+
+
+
+
+.soft-skills {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.soft-skills li {
+    margin-bottom: 10px;
+    opacity: 0.85;
+    position: relative;
+    padding-left: 20px;
+}
+
+.soft-skills li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+}
+
+
+.skills-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 60px;
+    flex-wrap: wrap; /* Permet aux groupes de compétences de passer à la ligne sur petits écrans */
+}
+
+
+.skills-1, .skills-2 {
+    width: 40%;
+}
+
+.skills-2 {
+    font-size: 200%;
+    margin-top: 2%;
+}
+
+.soft-skills>li {
+    margin: 5%;
+}
+
+.skills>h3 {
+    font-size: 2rem;
+}
+
+
+
+
+
+
+
+/* Cartes Projets (Glassmorphism simple) */
+.cards {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    justify-content: center;
+    flex-wrap: wrap; /* Permet aux cartes de passer à la ligne sur petits écrans */
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05); /* Transparence */
+    backdrop-filter: blur(10px); /* Effet de flou arrière-plan */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8%;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+
+}
+
+.main:first-of-type{
+    background-color: rgba(0,255,50,0.2);
+}
+
+.main:nth-of-type(2){
+    background-color:  rgba(255, 255, 255, 0.05);
+}
+
+.main:nth-of-type(3){
+    background-color: rgba(104, 104, 243, 0.4);
+}
+
+.main:nth-of-type(4){
+    background-color: rgba(240, 172, 46, 0.3);
+}
+
+.main:nth-of-type(5){
+    background-color: rgba(247, 157, 23, 0.3);
+}
+
+.card a {
+    text-decoration: none;   /* enlève le soulignement */
+    color: inherit;          /* prend la couleur de la carte */
+    display: block;          /* rend toute la zone cliquable */
+    width: 100%;
+    height: 100%;
+}
+
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.1);
+    
+}
+
+
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+.container {
+    display: grid;
+    grid-template-columns: 43vw 14vw 43vw;
+    grid-template-rows: 20vh 40vh 40vh;
+    max-width: 100vw;
+}
+
+.container > div:first-of-type {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: center;
+    margin-top: 7%;
+    margin-bottom: 1%;
+}
+
+.container > div:nth-of-type(2) {
+    grid-column: 1/3;
+    grid-row: 2 / 4;
+}
+
+
+.container > div:nth-of-type(3) {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.container > div:last-of-type {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+#game {
+  width: 60%;
+  height: 60%;
+  margin: 3% auto;
+  background: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.target {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: crimson;
+  position: absolute;
+  cursor: pointer;
+}
+
+button#restart {
+  padding: 1% 2%;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 2%;
+  border-radius: 10px;
+}
+
+
+
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  gap: 10px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.cell {
+  width: 80px;
+  height: 80px;
+  background: #333;
+  cursor: pointer;
+}
+
+.cell.on {
+  background: #f5f5f5;
+}
+
+
+h3 {
+    margin-top: 5%;
+}
+
+
+.contact-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+    max-width: 700px;
+    margin-inline: auto;
+}
+
+/* Base commune */
+.contact-box {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.contact-box:hover {
+    transform: translateY(-5px);
+}
+
+.contact-box .label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    margin-bottom: 10px;
+}
+
+.contact-box a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+/* Placement grid */
+.contact-box.email {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.contact-box.phone {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.contact-box.cv {
+    grid-column: 1 / -1; /* pleine largeur */
+    grid-row: 2;
+}
+
+/* Bouton CV */
+.cv-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 14px 30px;
+    background: #fff;
+    color: #000 !important;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+.cv-btn:hover {
+    transform: scale(1.05);
+}
+
+
+
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-box.email,
+    .contact-box.phone,
+    .contact-box.cv {
+        grid-column: 1;
+    }
+}
